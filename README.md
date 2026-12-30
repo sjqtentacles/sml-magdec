@@ -18,6 +18,10 @@ inclination, horizontal intensity, total intensity) are also provided.
 (* Gauss coefficient: (n, m, g_nm, h_nm) in nanotesla *)
 type coeff = int * int * real * real
 
+exception BadCoeff of int * int   (* not 1 <= n and 0 <= m <= n *)
+exception BadPosition             (* latDeg outside [-90, 90], altKm <= -6371.2,
+                                     or a non-finite input *)
+
 (* Compute NED field vector at a geographic location *)
 val field : {latDeg:real, lonDeg:real, altKm:real, coeffs:coeff list}
          -> {north:real, east:real, down:real}
